@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Академія Зоряного Пера: ділення дробів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efe3c8; --page:#f8f0dc; --ink:#2a1c0c; --muted:#6e5736; --gold:#9a6a10;
+  --seal:#7a1f2b; --seal-ink:#fbeedd; --ok:#2f6a3a; --bad:#9b2c2c; --line:#d6c196;
+  --field:#fffaf0; --flame:#e4a21c; --wick:#3b2a17;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e0f22; --page:#181a35; --ink:#efe5cc; --muted:#b0a47f; --gold:#e3b75a;
+    --seal:#a8394a; --seal-ink:#fff1e6; --ok:#86c992; --bad:#ec8a8a; --line:#33365e;
+    --field:#11132a; --flame:#ffc24a; --wick:#8a7a5a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e0f22; --page:#181a35; --ink:#efe5cc; --muted:#b0a47f; --gold:#e3b75a;
+  --seal:#a8394a; --seal-ink:#fff1e6; --ok:#86c992; --bad:#ec8a8a; --line:#33365e;
+  --field:#11132a; --flame:#ffc24a; --wick:#8a7a5a;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Alegreya",Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.6;
+}
+.wrap{max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1,h2{font-family:"Cormorant Garamond","Alegreya",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.4rem);letter-spacing:.01em}
+h2{font-size:clamp(1.6rem,5vw,2.1rem)}
+p{margin:.6rem 0}
+.muted{color:var(--muted)}
+
+/* candles: the one memorable element */
+.candles{display:flex;justify-content:space-between;gap:.25rem;margin:1.25rem 0 1.5rem;padding:0 .25rem}
+.candle{flex:1;display:flex;flex-direction:column;align-items:center;max-width:2rem}
+.flame{width:.6rem;height:.95rem;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:transparent;margin-bottom:2px;transition:background .4s, box-shadow .4s}
+.wick{width:2px;height:.35rem;background:var(--wick)}
+.stick{width:.7rem;height:1.9rem;background:var(--line);border-radius:2px 2px 0 0}
+.candle.lit .flame{background:var(--flame);box-shadow:0 0 10px 3px color-mix(in srgb,var(--flame) 55%,transparent);animation:flick 2.4s ease-in-out infinite}
+.candle.lit .stick{background:color-mix(in srgb,var(--page) 30%,var(--line))}
+.candle.half .flame{background:color-mix(in srgb,var(--flame) 55%,transparent)}
+.candle.out .stick{opacity:.45}
+.candle.now .stick{outline:2px solid var(--gold);outline-offset:2px}
+@keyframes flick{0%,100%{transform:scaleY(1) rotate(-2deg)}50%{transform:scaleY(1.12) rotate(2deg)}}
+@media (prefers-reduced-motion: reduce){.candle.lit .flame{animation:none}}
+
+.page{
+  background:var(--page);border:1px solid var(--line);border-radius:6px;
+  padding:1.5rem 1.25rem;box-shadow:0 1px 0 var(--line), 0 12px 30px -18px rgba(40,20,0,.35);
+}
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:1rem}
+.score{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;color:var(--gold);font-weight:700}
+.chapter{font-style:italic;color:var(--seal)}
+.expr{font-size:clamp(1.7rem,6vw,2.4rem);margin:1.25rem 0;display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.story{font-size:1.2rem;margin:1rem 0 1.25rem}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-variant-numeric:lining-nums}
+.fr .n{border-bottom:2px solid currentColor;padding:0 .2em}
+.fr .d{padding:0 .2em}
+.mx{display:inline-flex;align-items:center;vertical-align:middle}
+.mx .w{margin-right:.08em}
+.story .fr,.steps .fr{font-size:.85em}
+
+.answer{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0 .5rem}
+.answer .eq{font-size:2rem}
+.slot{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.slot label{font-size:.8rem;color:var(--muted)}
+.fracin{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fracin .bar{width:100%;height:2px;background:var(--ink)}
+input{
+  width:4.2rem;font:inherit;font-size:1.4rem;text-align:center;color:var(--ink);background:var(--field);
+  border:1px solid var(--line);border-radius:4px;padding:.25rem .2rem;
+}
+input.whole{height:3.6rem;width:4.4rem;font-size:1.7rem}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input:disabled{opacity:.7}
+.unit{color:var(--muted);font-size:1.05rem}
+
+.actions{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-top:1.1rem}
+button{font:inherit;cursor:pointer;border-radius:4px;padding:.55rem 1.2rem;font-size:1.05rem}
+.primary{background:var(--seal);color:var(--seal-ink);border:1px solid var(--seal);font-weight:600}
+.primary:hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ghost:hover{border-color:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+
+.hint{margin-top:1rem;padding:.75rem 1rem;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);font-style:italic}
+.msg{margin-top:1.1rem;padding:.9rem 1rem;border-radius:4px;border:1px solid var(--line)}
+.msg.ok{border-color:var(--ok)} .msg.ok strong{color:var(--ok)}
+.msg.bad{border-color:var(--bad)} .msg.bad strong{color:var(--bad)}
+.msg.warn strong{color:var(--gold)}
+.steps{margin-top:.5rem;line-height:2.4;overflow-x:auto}
+
+.intro .rules{padding-left:1.2rem;margin:.75rem 0}
+.intro .rules li{margin:.3rem 0}
+.final-score{font-family:"Cormorant Garamond",Georgia,serif;font-size:4rem;color:var(--gold);font-weight:700;line-height:1;margin:1rem 0 .25rem}
+.review{margin-top:1.25rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}
+.review div{border:1px solid var(--line);border-radius:4px;padding:.4rem .6rem;font-size:.95rem}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="center">
+    <h1>Академія Зоряного Пера</h1>
+    <p class="muted">Іспит із заклинань ділення дробів</p>
+  </header>
+  <div class="candles" id="candles" aria-hidden="true"></div>
+  <main id="app"></main>
+</div>
+
+<script>
+const T = [
+  {cat:"Звичайні дроби", expr:"{3/4} : {1/2}", ans:[3,2],
+   steps:"{3/4} : {1/2} = {3/4} · {2/1} = {6/4} = {3/2} = {1 1/2}"},
+  {cat:"Звичайні дроби", expr:"{5/6} : {5/12}", ans:[2,1],
+   steps:"{5/6} : {5/12} = {5/6} · {12/5} = {60/30} = 2"},
+  {cat:"Звичайні дроби", expr:"{2/9} : 4", ans:[1,18],
+   steps:"{2/9} : 4 = {2/9} · {1/4} = {2/36} = {1/18}"},
+  {cat:"Звичайні дроби", expr:"{7/10} : {14/15}", ans:[3,4],
+   steps:"{7/10} : {14/15} = {7/10} · {15/14} = {105/140} = {3/4}"},
+  {cat:"Звичайні дроби", expr:"6 : {3/5}", ans:[10,1],
+   steps:"6 : {3/5} = 6 · {5/3} = {30/3} = 10"},
+  {cat:"Мішані числа", expr:"{2 1/2} : {1 1/4}", ans:[2,1],
+   steps:"{2 1/2} : {1 1/4} = {5/2} : {5/4} = {5/2} · {4/5} = {20/10} = 2"},
+  {cat:"Мішані числа", expr:"{3 1/3} : {5/6}", ans:[4,1],
+   steps:"{3 1/3} : {5/6} = {10/3} · {6/5} = {60/15} = 4"},
+  {cat:"Мішані числа", expr:"{5 1/4} : {1 1/2}", ans:[7,2],
+   steps:"{5 1/4} : {1 1/2} = {21/4} : {3/2} = {21/4} · {2/3} = {42/12} = {7/2} = {3 1/2}"},
+  {cat:"Мішані числа", expr:"{3 3/5} : {1 1/5}", ans:[3,1],
+   steps:"{3 3/5} : {1 1/5} = {18/5} : {6/5} = {18/5} · {5/6} = {90/30} = 3"},
+  {cat:"Мішані числа", expr:"{2 2/3} : {3 1/9}", ans:[6,7],
+   steps:"{2 2/3} : {3 1/9} = {8/3} : {28/9} = {8/3} · {9/28} = {72/84} = {6/7}"},
+  {cat:"Магічні задачі", story:"Учень зварив {4 1/2} л зілля спритності й розливає його у флакони по {3/8} л. Скільки флаконів знадобиться?", unit:"флаконів", ans:[12,1],
+   steps:"{4 1/2} : {3/8} = {9/2} · {8/3} = {72/6} = 12 флаконів"},
+  {cat:"Магічні задачі", story:"Поштова сова пролетіла {8 3/4} км за {1 1/4} год. З якою швидкістю вона летіла?", unit:"км/год", ans:[7,1],
+   steps:"{8 3/4} : {1 1/4} = {35/4} : {5/4} = {35/4} · {4/5} = {140/20} = 7 км/год"},
+  {cat:"Магічні задачі", story:"Срібну стрічку для мантії завдовжки {5 1/3} м розрізали на 4 рівні частини. Яка довжина однієї частини?", unit:"м", ans:[4,3],
+   steps:"{5 1/3} : 4 = {16/3} · {1/4} = {16/12} = {4/3} = {1 1/3} м"},
+  {cat:"Магічні задачі", story:"{2/3} чарівного котла — це 10 л зілля. Скільки літрів уміщує весь котел?", unit:"л", ans:[15,1],
+   steps:"10 : {2/3} = 10 · {3/2} = {30/2} = 15 л"},
+  {cat:"Магічні задачі", story:"У мішечку {2 1/4} кг порошку з драконячої луски. На одне зілля потрібно {3/8} кг. На скільки зіль вистачить порошку?", unit:"зіль", ans:[6,1],
+   steps:"{2 1/4} : {3/8} = {9/4} · {8/3} = {72/12} = 6 зіль"}
+];
+
+const HINTS = {
+  "Звичайні дроби":"Щоб поділити на дріб, переверни дільник (чисельник і знаменник міняються місцями) і помнож. Ціле число — це дріб зі знаменником 1.",
+  "Мішані числа":"Спершу перетвори мішані числа на неправильні дроби: ціле × знаменник + чисельник. Далі — як зі звичайними дробами.",
+  "Магічні задачі":"Запитай себе: скільки разів одна величина вміщується в іншу, або яке ціле, якщо відома його частина? Обидва випадки — ділення."
+};
+
+const S = {i:0, score:0, tries:0, hint:false, done:false, res:[]};
+const app = document.getElementById("app");
+
+const gcd = (a,b) => b ? gcd(b, a % b) : Math.abs(a);
+const fr = (n,d) => `<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+const fmt = s => s.replace(/\{(?:(\d+) )?(\d+)\/(\d+)\}/g, (m,w,n,d) =>
+  w ? `<span class="mx"><span class="w">${w}</span>${fr(n,d)}</span>` : fr(n,d));
+function asMixed([p,q]){
+  const g = gcd(p,q); p/=g; q/=g;
+  if (q === 1) return String(p);
+  const w = Math.floor(p/q), r = p % q;
+  return w ? `{${w} ${r}/${q}}` : `{${r}/${q}}`;
+}
+
+function drawCandles(){
+  const c = document.getElementById("candles");
+  c.innerHTML = T.map((_,k) => {
+    const r = S.res[k];
+    let cls = "candle";
+    if (r === 2) cls += " lit"; else if (r === 1) cls += " lit half"; else if (r === 0) cls += " out";
+    if (k === S.i && S.res[k] === undefined && S.started) cls += " now";
+    return `<div class="${cls}"><div class="flame"></div><div class="wick"></div><div class="stick"></div></div>`;
+  }).join("");
+}
+
+function intro(){
+  S.started = false; drawCandles();
+  app.innerHTML = `
+  <section class="page intro">
+    <h2>Вітаємо, першокурснику!</h2>
+    <p>Перед тобою 15 заклинань ділення: звичайні дроби, мішані числа та задачі з життя чарівників. Кожна правильна відповідь запалює свічку в залі іспитів.</p>
+    <ul class="rules">
+      <li>Перша спроба — 10 кристалів, друга — 5.</li>
+      <li>Підказка зменшує нагороду: 7 і 3 кристали.</li>
+      <li>Відповідь вводь як ціле число, дріб або мішане число. Нескорочений дріб теж зарахуємо, але краще скоротити.</li>
+    </ul>
+    <div class="actions"><button class="primary" id="go">Почати іспит</button></div>
+  </section>`;
+  document.getElementById("go").onclick = () => { Object.assign(S,{i:0,score:0,tries:0,hint:false,done:false,res:[],started:true}); task(); };
+}
+
+function task(){
+  const t = T[S.i];
+  S.tries = 0; S.hint = false; S.done = false;
+  drawCandles();
+  app.innerHTML = `
+  <section class="page">
+    <div class="topline">
+      <span>Заклинання ${S.i+1} з ${T.length} <span class="chapter">· ${t.cat}</span></span>
+      <span class="score">${S.score} ✦</span>
+    </div>
+    ${t.story ? `<p class="story">${fmt(t.story)}</p>` : `<div class="expr">${fmt(t.expr)} <span>=</span> <span class="muted">?</span></div>`}
+    <div class="answer">
+      ${t.story ? "" : ""}
+      <div class="slot"><input class="whole" id="w" inputmode="numeric" aria-label="Ціла частина"><label for="w">ціле</label></div>
+      <div class="slot">
+        <div class="fracin">
+          <input id="n" inputmode="numeric" aria-label="Чисельник">
+          <div class="bar"></div>
+          <input id="d" inputmode="numeric" aria-label="Знаменник">
+        </div>
+        <label>дріб</label>
+      </div>
+      ${t.unit ? `<span class="unit">${t.unit}</span>` : ""}
+    </div>
+    <div class="actions">
+      <button class="primary" id="check">Перевірити</button>
+      <button class="ghost" id="hintBtn">Підказка</button>
+    </div>
+    <div id="hint"></div>
+    <div id="msg" aria-live="polite"></div>
+  </section>`;
+  const ins = ["w","n","d"].map(id => document.getElementById(id));
+  ins.forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+  ins[0].focus();
+  document.getElementById("check").onclick = check;
+  document.getElementById("hintBtn").onclick = () => {
+    S.hint = true;
+    document.getElementById("hint").innerHTML = `<div class="hint">${HINTS[t.cat]}</div>`;
+    document.getElementById("hintBtn").disabled = true;
+  };
+}
+
+function readAnswer(){
+  const v = id => document.getElementById(id).value.trim();
+  const w = v("w"), n = v("n"), d = v("d");
+  const bad = x => x !== "" && !/^\d+$/.test(x);
+  if (bad(w) || bad(n) || bad(d)) return {err:"Використовуй лише цілі невід’ємні числа."};
+  if (!w && !n && !d) return {err:"Спершу введи відповідь."};
+  if ((n && !d) || (!n && d)) return {err:"Для дробу потрібні і чисельник, і знаменник."};
+  if (d && +d === 0) return {err:"Знаменник не може дорівнювати нулю — це заборонена магія."};
+  const W = +(w||0), N = +(n||0), D = +(d||1);
+  return {p: W*D + N, q: D, N, D};
+}
+
+function check(){
+  if (S.done) return;
+  const t = T[S.i], a = readAnswer(), msg = document.getElementById("msg");
+  if (a.err){ msg.innerHTML = `<div class="msg warn"><strong>Увага.</strong> ${a.err}</div>`; return; }
+  const right = a.p * t.ans[1] === t.ans[0] * a.q;
+  if (right){
+    const pts = S.tries === 0 ? (S.hint ? 7 : 10) : (S.hint ? 3 : 5);
+    S.score += pts; S.res[S.i] = S.tries === 0 ? 2 : 1;
+    const unreduced = a.N && gcd(a.N, a.D) > 1 || (a.N >= a.D && a.N > 0);
+    const note = unreduced ? ` Відповідь можна записати красивіше: ${fmt(asMixed(t.ans))}.` : "";
+    finish(`<div class="msg ok"><strong>Заклинання спрацювало! +${pts} ✦</strong>${note}<div class="steps">${fmt(t.steps)}</div></div>`);
+  } else if (S.tries === 0){
+    S.tries = 1;
+    msg.innerHTML = `<div class="msg bad"><strong>Іскри, але не магія.</strong> Перевір обчислення і спробуй ще раз.</div>`;
+  } else {
+    S.res[S.i] = 0;
+    finish(`<div class="msg bad"><strong>Цього разу свічка не запалилась.</strong> Правильна відповідь: ${fmt(asMixed(t.ans))}${t.unit ? " " + t.unit : ""}.<div class="steps">${fmt(t.steps)}</div></div>`);
+  }
+}
+
+function finish(html){
+  S.done = true;
+  ["w","n","d"].forEach(id => document.getElementById(id).disabled = true);
+  document.getElementById("check").disabled = true;
+  document.getElementById("hintBtn").disabled = true;
+  const last = S.i === T.length - 1;
+  document.getElementById("msg").innerHTML = html +
+    `<div class="actions"><button class="primary" id="next">${last ? "Побачити результат" : "Наступне заклинання"}</button></div>`;
+  document.querySelector(".score").textContent = `${S.score} ✦`;
+  drawCandles();
+  const nx = document.getElementById("next"); nx.focus();
+  nx.onclick = () => { if (last) result(); else { S.i++; task(); } };
+}
+
+function result(){
+  S.started = false; drawCandles();
+  const max = T.length * 10, lit = S.res.filter(r => r > 0).length;
+  const rank =
+    S.score >= 135 ? ["Верховний маг дробів","Жодне ділення тобі не страшне. Професори вражені."] :
+    S.score >= 105 ? ["Майстер заклинань","Чудова робота — ще трохи практики, і станеш верховним магом."] :
+    S.score >= 70  ? ["Старанний учень","Основу засвоєно. Повтори правило про обернений дріб і мішані числа."] :
+                     ["Новачок у мантії","Кожен чарівник колись починав. Спробуй ще раз — тепер ти знаєш хитрощі."];
+  app.innerHTML = `
+  <section class="page center">
+    <h2>${rank[0]}</h2>
+    <div class="final-score">${S.score}</div>
+    <p class="muted">кристалів із ${max} · запалено свічок: ${lit} з ${T.length}</p>
+    <p>${rank[1]}</p>
+    <div class="review">
+      ${T.map((t,k) => `<div>${k+1}. ${S.res[k] === 2 ? "з першої спроби" : S.res[k] === 1 ? "з другої спроби" : "не вдалося"}</div>`).join("")}
+    </div>
+    <div class="actions"><button class="primary" id="again">Скласти іспит ще раз</button></div>
+  </section>`;
+  document.getElementById("again").onclick = intro;
+}
+
+intro();
+</script>
+</body>
+</html>
